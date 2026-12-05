@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ローカル中継プロキシ: 127.0.0.1:18080 -> 198.19.0.1:3128 (egress proxy).
 
-アレクサンダーのVMでは、Chromeのネットワークサービスが egress プロキシの
+museのVMでは、Chromeのネットワークサービスが egress プロキシの
 ゲートウェイ (198.19.0.1:3128) へ直接接続できない (ERR_CONNECTION_REFUSED)。
 curl は同じプロキシへ接続できるため、localhost で受けて転送する小さな中継を
 挟むと Chrome からも HTTPS が通る (2026-12-05 実証済み)。

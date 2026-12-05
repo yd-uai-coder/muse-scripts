@@ -31,6 +31,9 @@ install_base_packages() {
 # 値と照合してから使う (不一致なら中断)。
 add_claude_apt_repo() {
     curl -fsSLo "$CLAUDE_KEYRING" "$CLAUDE_KEY_URL"
+    # apt のサンドボックスユーザー (_apt) が読めるよう公開鍵は 644 にする。
+    # root の umask が厳しいと 660 になり、apt が鍵を読めず "not signed" で落ちる。
+    chmod 644 "$CLAUDE_KEYRING"
     local fpr
     fpr="$(gpg --show-keys --with-colons "$CLAUDE_KEYRING" | awk -F: '/^fpr:/{print $10; exit}')"
     if [ "$fpr" != "$CLAUDE_KEY_FPR" ]; then

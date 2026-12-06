@@ -1,59 +1,59 @@
-# Recursive Blind Ideation
+# Recursive Blind Ideation（再帰ブラインド案出し）
 
-Develop a project theme (for example "I want to build an app like X") into a proposal document by applying the Blind Ideation skill recursively, as a tree. Each node is one blind ideation run; the ideas selected at a node become the themes of its child nodes; branches stop when an idea is concrete enough; every leaf then gets a validation discussion; and the finished tree compiles into a proposal.
+プロジェクトのテーマ（例：「Xみたいなアプリを作りたい」）を、ブラインド案出しスキルを木構造で再帰的に適用して、提案書に育てる手法。各ノードが1回のブラインド案出し実行で、ノードで選ばれた案が子ノードのテーマになり、案が十分に具体的になったところで枝は止まり、すべての葉が検証議論を受け、完成した木が提案書に編纂される。
 
-This skill builds on Blind Ideation (sealed generation and evaluation, interpretation memo, counterargument round) and runs under the same Gemini rules (dedicated side chat Geminiと会話, Flash-Lite only, turn and token caps, safety rules in the Gemini connector doc).
+このスキルはブラインド案出し（封印された生成と評価、解釈メモ、反証ラウンド）の上に成り立ち、同じGeminiルールの下で回る（専用サイドチャット「Geminiと会話」、Flash-Liteのみ、ターンとトークンの上限、Geminiコネクタドキュメントの安全ルール）。
 
-## When this applies
+## 適用場面
 
-- The user wants a project or app proposal grown from a theme through structured, branching ideation, ending in a proposal document.
-- A single brainstorm on one theme uses Blind Ideation directly. Ordinary Gemini conversation uses the Gemini Conversation skill.
+- ユーザーが、プロジェクトやアプリの提案を、テーマから構造化された枝分かれの案出しで育て、提案書で終わらせたい場合。
+- 1つのテーマへの単発のブレインストーミングにはブラインド案出しを直接使う。通常のGemini会話にはGemini Conversationスキルを使う。
 
-## Tree and node lifecycle
+## 木とノードのライフサイクル
 
-- One node = one blind ideation run under Blind Ideation v2: interpretation memo, sealed generation, reveal and compare, sealed evaluation, protected unique-ideas list.
-- The root node's theme is the user's project theme. A child node's theme is a selected parent idea plus the node's question (for example "features of <concept>", then "details of <feature>").
-- Keep one tree file per project as the source of truth, updated after every node: node id, parent, theme, both sealed lists, sealed evaluations, selections, leaf judgements with reasons, discussion verdicts, and rejected ideas with their reasons. A run can stop and resume from this file.
+- 1ノード＝ブラインド案出しv2の1実行：解釈メモ、封印生成、開封と比較、封印評価、独自案の保護リスト。
+- ルートノードのテーマはユーザーのプロジェクトテーマ。子ノードのテーマは、選ばれた親の案＋そのノードの問い（例：「〈コンセプト〉の機能」、次に「〈機能〉の詳細」）。
+- プロジェクトごとに1つのツリーファイルを正本として保ち、ノードごとに更新する：ノードID、親、テーマ、両方の封印リスト、封印評価、選定結果、理由付きの葉判定、議論の判定、理由付きの棄却案。実行はこのファイルから止めて再開できる。
 
-## Selection authority
+## 選定の権限
 
-- Major branches — the root concept selection and anything that changes the project's direction — are selected by the user.
-- Detail-level selections are shortlisted by muse from the sealed evaluations and presented to the user in one batch for approval or replacement. Do not stop the user at every node.
-- Leaf judgements (below) are shown at the same batch-approval points and can be overridden there ("split this further" / "stop here").
+- 大きな枝——ルートのコンセプト選定と、プロジェクトの方向を変えるもの——はユーザーが選ぶ。
+- 詳細レベルの選定は、封印評価からmuseが候補を絞り、ユーザーに一括で提示して承認または差し替えを受ける。すべてのノードでユーザーを止めない。
+- 葉判定（下記）も同じ一括承認の場で示し、そこで覆せる（「もっと割る」／「ここで止める」）。
 
-## Termination — the concreteness test
+## 終了条件——具体性テスト
 
-A selected idea becomes a leaf when all three checks pass:
+選ばれた案は、次の3つのチェックすべてを満たしたときに葉になる：
 
-1. It can be stated in one sentence as a single implementable unit (a feature, a screen, a mechanism).
-2. Splitting it further would produce only "how to build" implementation details, not new "what to build" choices.
-3. It can go directly into a validation discussion: its necessity, premises and cost can be argued as it stands.
+1. 単一の実装単位（機能、画面、仕組み）として一文で述べられる。
+2. さらに割っても「何を作るか」の新しい選択肢ではなく、「どう作るか」の実装詳細しか生まれない。
+3. そのまま検証議論にかけられる：必要性、前提、コストを現状のまま論じられる。
 
-muse judges the checks, with the reason for each judgement recorded in the tree file. Safety rails exist only as emergency brakes, not as the primary rule: maximum depth 5, maximum 12 nodes per project. Say so when a rail is what stopped a branch.
+チェックの判定はmuseが行い、各判定の理由をツリーファイルに記録する。安全レールは主ルールではなく緊急ブレーキとしてのみ存在する：最大の深さ5、1プロジェクトあたり最大12ノード。枝を止めたのがレールだった場合は、その旨を述べる。
 
-## Leaf validation discussion
+## 葉の検証議論
 
-- A leaf gets a discussion, not more ideation, in counterargument-round format: the strongest objection, a premise check, missing perspectives, and a verdict for each leaf — pass, revise, or reject.
-- Only leaves that pass enter the proposal as features. Rejected leaves stay in the tree record with their reasons.
+- 葉はさらなる案出しではなく議論を受ける。反証ラウンド形式で：最強の反論、前提の確認、欠けた視点、そして葉ごとの判定——通過、修正、棄却。
+- 通過した葉だけが機能として提案書に入る。棄却された葉は理由とともにツリーの記録に残る。
 
-## Proposal compilation
+## 提案書の編纂
 
-When every branch has terminated and every leaf has been discussed, compile the proposal from the tree file:
+すべての枝が終了し、すべての葉が議論を終えたら、ツリーファイルから提案書を編纂する：
 
-- Overview: the selected concept and why it won.
-- Features: the passed leaves, each with its rationale and discussion outcome.
-- Rejected ideas and the reasons they were cut (this record is a strength of the method — keep it).
-- Open issues: anything left unresolved by the counterargument rounds.
-- Suggested next steps.
+- 概要：選ばれたコンセプトと、それが勝った理由。
+- 機能：通過した葉のそれぞれに、根拠と議論の結果を添えて。
+- 棄却された案と切られた理由（この記録は手法の強み——残す）。
+- 未決事項：反証ラウンドで未解決のまま残ったもの。
+- 次のステップの提案。
 
-Save the proposal under ~/workspace/your_files/ and attach it with the summary.
+提案書は ~/workspace/your_files/ に保存し、まとめと一緒に添付する。
 
-## Budget honesty
+## コストの正直さ
 
-- Each node costs roughly 2–4 Gemini bridge calls. At every batch approval, report the running counts (nodes done, bridge calls used) so the user can see the cost of expanding further before approving it.
+- 各ノードはおよそ2〜4回のGemini橋渡し呼び出しを消費する。一括承認のたびに、実行中のカウント（完了したノード数、使用した橋渡し呼び出し数）を報告し、広げるコストをユーザーが承認前に見られるようにする。
 
-## Available connectors
+## 利用できるコネクタ
 
-- [Gemini](~/workspace/custom-connectors/custom.gemini/CONNECTOR.md) for the bridge script, the model limits and the agreed conversation rules.
+- [Gemini](~/workspace/custom-connectors/custom.gemini/CONNECTOR.md)：橋渡しスクリプト、モデルの上限、合意済みの会話ルール。
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- 他のコネクタを探すには `muse.connector_search`、関連スキルを探すには `muse.skill_search` を使う。

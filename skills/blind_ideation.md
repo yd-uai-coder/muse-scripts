@@ -1,77 +1,77 @@
-# Blind Ideation
+# Blind Ideation（ブラインド案出し）
 
-Generate ideas with Gemini without anchoring: both sides produce their lists blind, like writing on flip cards and revealing them on "se-no". Anchoring comes from generating while seeing the other side's ideas, not from clock simultaneity, so informational independence is enough.
+Geminiとアンカリングなしに案を出す：両側が互いのリストを見ずに自分のリストを作る。フリップカードに書いて「せーの」で開けるやり方。アンカリングは「相手の案を見ながら生成すること」から生まれるのであって、時計の同時性からではない。だから情報的な独立が保てれば十分。
 
-Version 2 (revised 2026-11-26, adopted by the user): the sealed-envelope core is unchanged, but v2 adds guards for the two holes Gemini independently identified in a blind second run on anchoring countermeasures themselves — theme-wording framing (prompt anchoring) before generation, and homogenisation after the reveal. That run's record is at ~/workspace/your_files/blind-ideation-anchoring-2026-11-26.md. The structure is now: double blind (generation AND evaluation are both sealed) plus post-reveal guards.
+バージョン2（2026-11-26改訂、ユーザーが採用）：封印方式の核は不変。v2では、Geminiが「アンカリング対策そのもの」についての2回目のブラインド実行で独立に見つけた2つの穴への対策を追加した——生成前のテーマ文言によるフレーミング（プロンプト・アンカリング）と、開封後の均質化。その実行の記録は ~/workspace/your_files/blind-ideation-anchoring-2026-11-26.md にある。構造は今や二重ブラインド（生成と評価の両方を封印）＋開封後のガード、となった。
 
-Amendment (2026-11-26, from the user's consultation with muse after the v2 runs): two additions — an interpretation memo before every run, and a counterargument round after the narrowing converges. Both are specified below.
+改訂（2026-11-26、v2実行後のユーザーとmuseの相談から）：2点を追加——毎回の実行前の解釈メモと、絞り込みが収束した後の反証ラウンド。どちらも以下に仕様を書く。
 
-Amendment 2 (2026-11-26, user instruction after the AI-adoption run): persona assignments are part of the interpretation memo. The user wants the assignments specified in advance and open to discussion before the run starts, because which viewpoints are assigned is itself an interesting design choice.
+改訂2（2026-11-26、AI導入の実行後のユーザー指示）：ペルソナの割り当ては解釈メモの一部とする。どの視点を割り当てるか自体が面白い設計判断なので、ユーザーは割り当てを事前に指定でき、開始前に議論できる状態にしておきたいと考えている。
 
-## When this applies
+## 適用場面
 
-- The user wants muse and Gemini to brainstorm the same theme and compare results, rather than one side reacting to the other's ideas.
-- For ordinary Gemini conversation or a review of an existing draft, use the Gemini Conversation skill instead. Blind ideation runs inside the same rules (dedicated side chat Geminiと会話, Flash-Lite only, turn and token caps, safety rules in the Gemini connector doc).
+- ユーザーが、片方がもう片方の案に反応する形ではなく、museとGeminiが同じテーマで案出しして結果を比べたい場合。
+- 通常のGemini会話や既存の下書きのレビューには、代わりにGemini Conversationスキルを使う。ブラインド案出しも同じルールの中で回す（専用サイドチャット「Geminiと会話」、Flash-Liteのみ、ターンとトークンの上限、Geminiコネクタドキュメントの安全ルール）。
 
-## Procedure
+## 手順
 
-### Before anything — the interpretation memo (every run)
+### 何より先に——解釈メモ（毎回）
 
-Before the frame is fixed, muse presents an interpretation memo to the user and starts only after the user approves or corrects it. The memo has three parts:
+枠を固定する前に、museは解釈メモをユーザーに提示し、ユーザーの承認・修正を得てから開始する。メモは3部構成：
 
-- **Theme**: the user's own words, verbatim.
-- **muse's interpretation**: the background and premises muse intends to convey to Gemini, written separately from the theme so the user can see exactly what muse added. This is where misreadings are caught before they reach Gemini.
-- **Format and length**: number of ideas, format constraints, round trips, and the counterargument round (on or off — default on, because the user may forget to specify).
-- **Persona assignments** (when personas / thinking frames will be used): the proposed assignment for each side — muse's and Gemini's — written into the memo so the user can review, discuss, and change them before the run. Disclosure rule: the user sees both assignments; each AI side is told only its own. muse's persona is never sent to Gemini, and Gemini is not told what muse's frame is.
+- **テーマ**：ユーザーの言葉そのまま。
+- **museの解釈**：museがGeminiに伝えるつもりの背景と前提。テーマとは分けて書き、museが何を足したかをユーザーが正確に見られるようにする。読み違いはここで、Geminiに届く前に捕まえる。
+- **形式と長さ**：案の数、形式の制約、往復数、反証ラウンドの有無（デフォルトはあり。ユーザーが指定し忘れることがあるため）。
+- **ペルソナの割り当て**（ペルソナ／思考フレームを使う場合）：各側への割り当て案——muse側とGemini側の両方——をメモに書き、ユーザーが開始前に確認・議論・変更できるようにする。開示ルール：ユーザーは両方の割り当てを見る。各AIの側には自分の割り当てだけを伝える。museのペルソナはGeminiに送らず、Geminiにもmuseのフレームが何かは伝えない。
 
-There is no standing "keep this vague" field: leaving part of the background deliberately open is not always wanted, so the user points it out from the memo when it applies.
+「あえて曖昧にする部分」という固定項目はない：背景の一部を意図的に開けておくことが常に望ましいとは限らないので、該当する場合はユーザーがメモを見て指摘する。
 
-### Before generation — framing guards
+### 生成の前に——フレーミングのガード
 
-1. **Fix the frame first.** Theme, number of ideas, and format constraints (length, viewpoint, must-include conditions) are agreed with the user before anything is generated. The theme text is the only shared input; it is the question, not an answer, so it may be shared openly.
-2. **Keep the theme minimal and neutral, and paraphrase it privately.** Theme wording itself anchors (framing effect), so write the theme as a short, neutral statement, ideally written by the user. Before generating, each side restates the theme in its own words, and that paraphrase is NOT shared with the other side — it is a private step to loosen the original wording's grip.
-3. **Optionally assign different personas / thinking frames in advance.** When extra diversity is wanted, give each side a different persona or thinking framework before generation. The assignments are proposed in the interpretation memo and approved by the user first (Amendment 2); they are not disclosed to the other AI side — Gemini receives only its own assignment, and muse's stays in his sealed file.
+1. **先に枠を固定する。** テーマ、案の数、形式の制約（長さ、視点、必須条件）は、何かを生成する前にユーザーと合意する。テーマ文だけが共有される入力で、それは答えではなく問いなので、オープンに共有してよい。
+2. **テーマは最小限かつ中立に保ち、私的に言い換える。** テーマの文言自体がアンカーになる（フレーミング効果）ので、テーマは短く中立な文で書き、できればユーザーが書いたものを使う。生成の前に、各側がテーマを自分の言葉で言い換え、その言い換えは相手側と共有しない——元の文言の縛りを緩めるための私的なステップ。
+3. **任意で、異なるペルソナ／思考フレームを事前に割り当てる。** 多様性をさらに欲しい場合は、生成前に各側へ異なるペルソナや思考フレームワークを与える。割り当ては解釈メモで提案し、先にユーザーの承認を得る（改訂2）。相手のAI側には開示しない——Geminiは自分の割り当てだけを受け取り、museのは封印ファイルの中に留まる。
 
-### Generation — the sealed blind (core, unchanged from v1)
+### 生成——封印ブラインド（核、v1から不変）
 
-4. **muse writes and seals his list first.** Before any Gemini call, muse generates his own idea list from the theme alone and saves it to a file (under the run's working files). Once saved, the list is fixed: no edits after seeing Gemini's output. The save order is provable from the file timestamp and the bridge audit log.
-5. **Ask Gemini blind.** Through the Gemini bridge, send only the theme and the format constraints — never muse's list, not even a hint of its direction. Gemini generates its list without knowing muse's exists.
+4. **museが先に自分のリストを書いて封印する。** Geminiを呼ぶ前に、museはテーマだけから自分の案リストを生成し、ファイルに保存する（その実行の作業ファイルの下）。保存したらリストは固定：Geminiの出力を見た後に編集しない。保存の順序はファイルのタイムスタンプと橋渡しの監査ログで証明できる。
+5. **Geminiにはブラインドで頼む。** Geminiの橋渡し経由で、テーマと形式の制約だけを送る——museのリストは決して送らず、その方向性のヒントすら与えない。Geminiはmuseのリストの存在を知らずに自分のリストを生成する。
 
-### Reveal — compare, then evaluate blind again
+### 開封——比べてから、もう一度ブラインドで評価する
 
-6. **Reveal both and compare.** Present the two lists side by side and organise them into: common points (independently reached by both — strong candidates), differences (a gap in viewpoint), and unique ideas from each side. This comparison is mechanical organisation, not evaluation.
-7. **Seal the evaluations before discussing (double blind).** The reveal itself creates a second anchoring risk: the first evaluation spoken aloud pulls the other side. So before any open discussion, each side independently writes its own shortlist / pick and reasons and seals it — muse saves his evaluation to a file before asking Gemini for its evaluation through the bridge — and only then are the evaluations revealed to each other.
-8. **Protect the unique ideas.** Keep each side's unique ideas on a protected list until the end of the narrowing. Do not let them be merged away early into the common ideas.
+6. **両方を開封して比べる。** 2つのリストを並べて提示し、共通点（両者が独立に到達したもの——強い候補）、相違点（視点のずれ）、各側の独自案、に整理する。この比較は機械的な整理であって評価ではない。
+7. **議論の前に評価を封印する（二重ブラインド）。** 開封自体が2つ目のアンカリングリスクを生む：先に口に出された評価がもう片方を引っ張る。だから開かれた議論の前に、各側が独立に自分のショートリスト／推しとその理由を書いて封印する——museは橋渡し経由でGeminiに評価を頼む前に自分の評価をファイルに保存する——その後に初めて、互いの評価を開封する。
+8. **独自案を保護する。** 各側の独自案は、絞り込みの最後まで保護リストに残す。早い段階で共通案に吸収させない。
 
-### Narrow down together
+### 一緒に絞り込む
 
-9. **Open discussion last.** From here the process is open: muse and Gemini may react to both lists and both sealed evaluations, combine, and refine, within the remaining Gemini conversation turns. Evaluation criteria and the final pick stay with the user.
-10. **Counterargument round (default on, per the memo).** AI discussion converges too smoothly: agreement in the open phase is weak evidence, because both sides have seen each other's reasoning. So after the narrowing converges and before the result is finalised, run exactly one counterargument round. Each side raises the single strongest counterargument to the consensus — premise checks ("what is this discussion assuming?") and missing perspectives first, ahead of direct opposition. An objection counts only if it names concrete conditions under which the consensus breaks; performed dissent without a break condition is theatre and does not count. Every objection receives a verdict — adopt and revise the consensus, reject it with a counter, or leave it to the user's judgement — and once the verdicts are given the round is over: no re-rebuttals. If the memo sets the round off, skip this step.
+9. **開かれた議論は最後。** ここからはプロセスはオープン：museとGeminiは両方のリストと両方の封印評価に反応し、組み合わせ、磨いてよい。残りのGemini会話ターンの範囲内で行う。評価基準と最終決定はユーザーが握る。
+10. **反証ラウンド（デフォルトあり、メモに従う）。** AI同士の議論は滑らかに収束しすぎる：オープン段階での合意は弱い証拠でしかない。両側が互いの理屈を見ているからだ。だから絞り込みが収束した後・結果が確定する前に、反証ラウンドをちょうど1回行う。各側が合意に対する最強の反論を1つ挙げる——直接の反対より前に、前提の確認（「この議論は何を前提にしているか」）と欠けた視点を優先する。反論は、その合意が崩れる具体的な条件を名指しできたものだけが有効。条件なしの「演じられた反対」は芝居であり、数えない。出た反論はすべて判定を受ける——採用して合意を修正する／反論して棄却する／ユーザーの判断に委ねる——そして判定が出たらラウンドは終わり：再反論はしない。メモでラウンドが「なし」ならこのステップを飛ばす。
 
-## Post-reveal toolbox — differentiation and verification only
+## 開封後の道具箱——差別化と検証のみに使う
 
-These Gemini-proposed tools are powerful but destructive if used too early, so they are restricted to a deliberate differentiation round after the reveal, or to verification of a near-final idea. Never use them in the initial generation.
+Geminiが提案したこれらの道具は強力だが、早く使いすぎると破壊的なので、開封後の意図的な差別化ラウンド、またはほぼ最終の案の検証に限る。初期生成では決して使わない。
 
-- **Negative prompting (forbid similarity to already-listed ideas).** Banned during initial generation: independently converged common points are the strongest signal in the whole method, and forbidding similarity would destroy that signal. Use only in a post-reveal differentiation round whose explicit purpose is to explore the space away from the common core.
-- **Critical reinterpretation (blind-spot / reverse analysis).** Analyse a revealed idea's blind spots and its reverse to provoke counter-ideas, in the differentiation or verification phase.
-- **Abstraction lift.** Raise a concrete revealed idea to its abstract concept, then break it back down into different concrete forms, in the differentiation or verification phase.
+- **ネガティブプロンプティング（既出の案との類似を禁止する）。** 初期生成では禁止：独立に収束した共通点はこの手法全体で最強のシグナルであり、類似を禁じるとそのシグナルを壊してしまう。共通のコアから離れた空間を探索することが明示の目的である、開封後の差別化ラウンドでのみ使う。
+- **批判的な再解釈（盲点／逆転分析）。** 開封された案の盲点とその逆転を分析して対案を誘発する。差別化または検証の段階で使う。
+- **抽象化リフト。** 開封された具体案を抽象概念に引き上げ、別の具体形に分解し直す。差別化または検証の段階で使う。
 
-## Honest limits to state when proposing this
+## 提案するときに述べる正直な限界
 
-- The theme wording still frames the question. The private paraphrase (step 2) mitigates this but cannot remove it — same as a facilitator reading the theme aloud.
-- muse performs the comparison step, so his taste can enter there; offer to hand the organised comparison to the user without muse's ranking when they want it clean.
-- True parallel generation (a subagent querying Gemini while muse drafts) is possible but unnecessary: independence of inputs, not simultaneity, is what prevents anchoring.
-- Even with every guard in place, the final integration is a human judgement, and the user's own subjective bias at that stage cannot be eliminated (Gemini's closing reservation in the v2 run).
+- テーマの文言は依然として問いをフレームする。私的な言い換え（ステップ2）はこれを緩和するが除去はできない——ファシリテーターがテーマを読み上げるのと同じ。
+- 比較のステップはmuseが行うので、そこにmuseの好みが入りうる。クリーンに保ちたい場合は、museの順位付けなしで整理済みの比較をユーザーに渡すと申し出る。
+- 真の並行生成（museが下書きする間にサブエージェントがGeminiに問い合わせる）も可能だが不要：アンカリングを防ぐのは入力の独立性であって同時性ではない。
+- あらゆるガードを尽くしても、最終的な統合は人間の判断であり、その段階でのユーザー自身の主観的バイアスは除去できない（v2実行でのGeminiの締めの留保）。
 
-## Report
+## 報告
 
-- Deliver both sealed lists verbatim, the common/difference/unique organisation, the sealed evaluations, and how the narrowing landed. Save the full record under ~/workspace/your_files/ and attach it.
-- State that muse's list was sealed before the Gemini call, in one line.
-- Note which v2 guards were used in the run (private paraphrase, persona assignment, sealed evaluation, protected list, any toolbox tools).
-- Note whether the counterargument round ran, the objections raised, and their verdicts.
+- 封印された両方のリストを原文のまま、共通／相違／独自の整理、封印された評価、そして絞り込みがどう着地したかを届ける。完全な記録を ~/workspace/your_files/ に保存して添付する。
+- museのリストがGemini呼び出し前に封印されたことを1行で述べる。
+- その実行で使ったv2ガードを記す（私的な言い換え、ペルソナ割り当て、封印評価、保護リスト、道具箱の道具のいずれか）。
+- 反証ラウンドが回ったか、出た反論とその判定を記す。
 
-## Available connectors
+## 利用できるコネクタ
 
-- [Gemini](~/workspace/custom-connectors/custom.gemini/CONNECTOR.md) for the bridge script, the model limits and the agreed conversation rules.
+- [Gemini](~/workspace/custom-connectors/custom.gemini/CONNECTOR.md)：橋渡しスクリプト、モデルの上限、合意済みの会話ルール。
 
-- Use `muse.skill_search` to find other connectors and `muse.skill_search` to find related skills.
+- 他のコネクタを探すには `muse.connector_search`、関連スキルを探すには `muse.skill_search` を使う。
